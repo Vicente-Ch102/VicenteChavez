@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 
@@ -82,6 +84,17 @@ public class IncidenciaController {
             return ResponseEntity.badRequest().body("Error al obtener información." + e.getMessage());
         }
     }
+
+    @GetMapping("obtener_por_usuario/{usuario}")
+    public ResponseEntity<?> getByNombre(@Valid @PathVariable String usuario) {
+        try {
+            Incidencia i = incidenciaService.readByUsuario(usuario);
+            return ResponseEntity.ok(i);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error al obtener información." + e.getMessage());
+        }
+    }
+    
     
     
     

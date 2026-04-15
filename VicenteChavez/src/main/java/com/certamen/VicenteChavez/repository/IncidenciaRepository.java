@@ -12,6 +12,8 @@ public class IncidenciaRepository {
     
     private List<Incidencia> incidencias = new ArrayList<>();
 
+    private List<Incidencia> listaPorUsuario = new ArrayList<>();
+
     public Incidencia agregar(Incidencia incidencia){
         incidencias.add(incidencia);
         return incidencia;
@@ -59,6 +61,16 @@ public class IncidenciaRepository {
         incidencias.add(new Incidencia("Problema gravisimo", "Solucionado", "Alta", "Juanito JR", "01/04/2026"));
         incidencias.add(new Incidencia("Problemilla", "En curso", "Baja", "Juan", "07/04/2026"));
         incidencias.add(new Incidencia("Problema", "Ingresado", "Media", "Gualberto", "13/04/2026"));
+    }
+
+    public Incidencia obtenerPorUsuario(String usuario){
+        for (Incidencia i : incidencias) {
+            if(i.getUsuario().equalsIgnoreCase(usuario)){
+                listaPorUsuario.add(i);
+                return i;
+            }
+        }
+        return null;
     }
 
 }

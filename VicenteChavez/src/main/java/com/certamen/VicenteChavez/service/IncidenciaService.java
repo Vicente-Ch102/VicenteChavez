@@ -38,4 +38,8 @@ public class IncidenciaService {
         incidenciaRepository.seed();
     }
 
+    public Incidencia readByUsuario(String usuario){
+        return incidenciaRepository.obtenerPorUsuario(usuario);
+    }
+
 }
